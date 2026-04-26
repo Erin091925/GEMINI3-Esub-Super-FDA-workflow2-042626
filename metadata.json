@@ -1,0 +1,6 @@
+{
+  "name": "Remix: Agentic Medical Device Reviewer-V2-041626",
+  "description": "An AI-driven regulatory intelligence platform for FDA 510(k) and TFDA submissions, featuring document ingestion, OCR, and comprehensive review memo generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

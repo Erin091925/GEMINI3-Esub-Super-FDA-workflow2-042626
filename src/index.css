@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg: #ffffff;
+  --sidebar-bg: #f9fafb;
+  --card-bg: #ffffff;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+  --text-main: #111827;
+  --text-muted: #6b7280;
+  --border: #f3f4f6;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+body {
+  @apply bg-[var(--bg)] text-[var(--text-main)] font-sans antialiased;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sleek Interface Classes */
+.sleek-sidebar {
+  @apply w-[260px] bg-[var(--sidebar-bg)] border-r border-[var(--border)] p-6 flex flex-col gap-8;
+}
+
+.sleek-sidebar-title {
+  @apply text-[12px] font-semibold text-[var(--text-muted)] uppercase tracking-widest mb-2;
+}
+
+.sleek-btn-primary {
+  @apply w-full py-2.5 px-4 bg-[var(--accent)] text-white rounded-xl font-medium transition-all hover:bg-[var(--accent-hover)] hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2;
+}
+
+.sleek-btn-secondary {
+  @apply w-full py-2.5 px-4 bg-white border border-[var(--border)] text-[var(--text-main)] rounded-xl font-medium transition-all hover:bg-gray-50 hover:shadow-md active:scale-[0.98] flex items-center justify-center gap-2;
+}
+
+.sleek-btn-danger {
+  @apply py-2 px-4 bg-white border border-[var(--danger)] text-[var(--danger)] rounded-xl font-medium transition-all hover:bg-red-50 active:scale-[0.98] flex items-center justify-center gap-2;
+}
+
+.sleek-select {
+  @apply w-full p-2.5 bg-white border border-[var(--border)] rounded-xl text-sm focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent outline-none transition-all;
+}
+
+.sleek-main-content {
+  @apply flex-1 flex flex-col h-full bg-white;
+}
+
+.sleek-header {
+  @apply h-[72px] border-b border-[var(--border)] px-8 flex items-center justify-between bg-white/80 backdrop-blur-md sticky top-0 z-10;
+}
+
+.sleek-logo {
+  @apply flex items-center gap-3 font-bold text-xl tracking-tight text-[var(--text-main)];
+}
+
+.sleek-pill {
+  @apply px-3 py-1 rounded-full text-[11px] font-medium bg-gray-100 text-gray-600 border border-transparent transition-all;
+}
+
+.sleek-pill.active {
+  @apply bg-blue-50 text-blue-600 border-blue-100;
+}
+
+.sleek-tab-nav {
+  @apply flex gap-8 px-8 border-b border-[var(--border)] bg-white;
+}
+
+.sleek-tab {
+  @apply py-4 text-sm font-medium text-[var(--text-muted)] cursor-pointer relative transition-colors hover:text-[var(--text-main)];
+}
+
+.sleek-tab.active {
+  @apply text-[var(--accent)];
+}
+
+.sleek-tab.active::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-0.5 bg-[var(--accent)] rounded-full;
+}
+
+.sleek-card {
+  @apply bg-white border border-[var(--border)] rounded-2xl p-6 transition-all hover:shadow-xl;
+}
+
+.sleek-pane {
+  @apply flex flex-col min-h-0 bg-white rounded-2xl border border-[var(--border)] overflow-hidden shadow-sm;
+}
+
+.sleek-pane-header {
+  @apply px-6 py-4 border-b border-[var(--border)] bg-gray-50/50 flex justify-between items-center;
+}
+
+.sleek-input {
+  @apply w-full p-4 bg-gray-50 border border-[var(--border)] rounded-xl text-sm focus:ring-2 focus:ring-[var(--accent)] outline-none transition-all;
+}
+
+.sleek-magic-btn {
+  @apply px-4 py-2 bg-white border border-[var(--border)] rounded-xl text-xs font-medium hover:shadow-md hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all flex items-center gap-2;
+}
+
+.sleek-log-container {
+  @apply h-[140px] bg-gray-900 text-gray-300 font-mono text-[11px] p-4 mx-8 mb-6 rounded-2xl border border-gray-800 overflow-y-auto shadow-2xl;
+}
+
+.sleek-modal-overlay {
+  @apply fixed inset-0 bg-black/20 backdrop-blur-sm z-50 flex items-center justify-center p-4;
+}
+
+.sleek-modal {
+  @apply bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden;
+}
+
+/* WOW Effects */
+@keyframes success-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.wow-success-card {
+  @apply fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-3xl p-8 shadow-2xl border border-green-100 flex flex-col items-center gap-4 z-[60];
+  animation: success-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.confetti-particle {
+  @apply absolute w-2 h-2 rounded-full pointer-events-none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0); }
+  100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+.sleek-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-8 p-8 flex-1 overflow-y-auto;
+}
+
+.sleek-stat-grid {
+  @apply grid grid-cols-2 lg:grid-cols-4 gap-6 px-8 py-6;
+}
+
+.sleek-stat-card {
+  @apply bg-white p-5 rounded-2xl border border-[var(--border)] shadow-sm flex flex-col gap-1;
+}
+
+.sleek-stat-label {
+  @apply text-xs font-medium text-[var(--text-muted)] uppercase tracking-wider;
+}
+
+.sleek-page-grid {
+  @apply grid grid-cols-4 sm:grid-cols-6 gap-3 p-4;
+}
+
+.sleek-page-item {
+  @apply aspect-[3/4] border-2 border-gray-100 rounded-xl flex items-center justify-center text-sm font-bold cursor-pointer transition-all hover:border-[var(--accent)] hover:bg-blue-50;
+}
+
+.sleek-page-item.selected {
+  @apply border-[var(--accent)] bg-blue-50 text-[var(--accent)];
+}
+
+.sleek-step-item {
+  @apply flex items-center justify-between p-4 bg-gray-50 rounded-2xl border border-transparent transition-all hover:border-gray-200 cursor-pointer;
+}
+
+.sleek-step-item.active {
+  @apply bg-white border-[var(--accent)] shadow-md;
+}
